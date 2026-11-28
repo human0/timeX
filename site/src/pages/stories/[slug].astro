@@ -1,0 +1,43 @@
+---
+// One page per member story, built from src/data/stories.ts.
+import StoryPage from '../../layouts/StoryPage.astro';
+import StoryChip from '../../components/StoryChip.astro';
+import { stories } from '../../data/stories';
+
+export function getStaticPaths() {
+  return stories.map((story) => ({ params: { slug: story.slug }, props: { story } }));
+}
+
+const { story } = Astro.props;
+
+// Rough reading time: about 220 words a minute, counting every paragraph and the standfirst.
+const words = [story.standfirst, ...story.blocks.flatMap((b) => ('text' in b ? [b.text] : []))]
+  .join(' ')
+  .split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(2, Math.round(words / 220));
+---
+<StoryPage story={story} readingMinutes={readingMinutes}>
+  {story.blocks.map((b) => {
+    if (b.type === 'h2') return <h2>{b.text}</h2>;
+    if (b.type === 'p') return <p>{b.text}</p>;
+    if (b.type === 'figure') return (
+      <figure class={`fig ${b.float}`}>
+        <img src={b.src} alt={b.alt} loading="lazy" />
+        <figcaption>{b.caption}</figcaption>
+      </figure>
+    );
+    if (b.type === 'aside') return (
+      <aside class="facts" aria-label={b.title}>
+        <h3>{b.title}</h3>
+        <ul>{b.items.map(([kind, label]) => <li><StoryChip kind={kind} label={label} /></li>)}</ul>
+      </aside>
+    );
+    if (b.type === 'cta') return (
+      <div class="cta-box">
+        <p>{b.text}</p>
+        <div class="row"><a class="btn primary" href="https://apps.apple.com/za/app/time-x/id6748560628">Download the app</a><a class="btn" href="/#how">How it works</a></div>
+      </div>
+    );
+    return null;
+  })}
+</StoryPage>

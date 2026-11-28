@@ -2,6 +2,8 @@
 import { loadCatalog, formatHours, categoryTitle } from '../lib/catalog';
 import PrivacyPolicy from '../components/PrivacyPolicy.astro';
 import TermsOfUse from '../components/TermsOfUse.astro';
+import StoryChip from '../components/StoryChip.astro';
+import { stories } from '../data/stories';
 
 // Read-only data from the server (GET /public/catalog), fetched once at build time.
 const catalog = await loadCatalog();
@@ -705,14 +707,6 @@ section[id]{scroll-margin-top:96px}
 .schip.time{background:var(--red-3);color:var(--red-11)}.schip.plan{background:#fff7c2;color:#946800}.schip.cash,.schip.save{background:var(--blue-3);color:var(--blue-11)}
 .readmore{align-self:flex-start;margin-top:auto;background:none;border:0;padding:0;font:600 14px var(--body);color:var(--ink);cursor:pointer}
 .readmore:hover{color:var(--saffron)}
-.story-dlg{width:min(640px,calc(100% - 32px));max-height:calc(100vh - 48px);overflow:auto}
-.story-dlg h3{font-size:28px;margin:10px 0 16px}
-.story-dlg p{color:var(--mist);margin:0 0 12px;line-height:1.65}
-.sppl{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin:0 0 18px}
-.sp{display:flex;flex-direction:column;align-items:center;gap:4px;width:104px;text-align:center}
-.sp img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--saffron)}
-.sp b{font-size:13px;line-height:1.2}.sp small{font-size:11px;color:var(--mist)}
-.sarrow{color:var(--mist);margin-top:22px}
 .snote{font-size:12px!important;margin-top:8px!important}
 @media (max-width:860px){ .stories{grid-template-columns:minmax(0,1fr)!important} }
 @media (max-width:1100px){ .stories{grid-template-columns:minmax(0,1fr)!important} }
@@ -723,21 +717,8 @@ section[id]{scroll-margin-top:96px}
 .story .art.photo{background:var(--bg) center/cover no-repeat}
 .story .art.photo::before{content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:0;filter:none;opacity:1;top:0;
   background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.12) 55%,rgba(0,0,0,.35) 100%)}
-.story .art.photo img,.sp img{background:rgba(255,255,255,.28)!important;-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+.story .art.photo img{background:rgba(255,255,255,.28)!important;-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
   border:2px solid rgba(255,255,255,.75)!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);object-fit:cover;object-position:50% 20%}
-.sp img{background:rgba(52,152,219,.14)!important;border:2px solid var(--saffron)!important;box-shadow:none}
-/* story dialog: larger member photos, a short intro per person, and a reach-out box */
-.sfigs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 26px}
-.sfig{margin:0}
-.sfig img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:14px;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.sfig figcaption{margin-top:10px;font-size:14px;line-height:1.45;color:var(--mist)}
-.sfig figcaption b{display:block;font-size:16px;color:inherit}
-.sfig .srole{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--saffron)}
-.sbody{font-size:17px}
-.sbody p{font-size:17px;line-height:1.75}
-.sbody p:first-child{font-size:20px;line-height:1.6;color:inherit}
-@media (max-width:560px){.sfigs{grid-template-columns:1fr}}
-.sreach{padding:16px 18px;margin:18px 0}.sreach b{display:block;margin-bottom:6px}.sreach p{margin:0}
 .story .txt > p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 .ill{position:absolute;z-index:2;top:10px;right:10px;font-size:10px;font-weight:600;letter-spacing:.04em;color:#fff;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 9px}
 </style>
@@ -815,7 +796,22 @@ section[id]{scroll-margin-top:96px}
 
   <section id="stories" aria-labelledby="st-h">
     <div class="head"><div><div class="eyebrow">Member stories</div><h2 id="st-h" style="margin-top:14px">Real life, real impact.</h2><p class="lede">From guitar lessons to funded ideas, see how an hour shared on Time Xchange changes what members can do next.</p></div></div>
-    <div class="stories" id="storyGrid"></div>
+    <div class="stories" id="storyGrid">
+      {stories.map((s) => (
+        <article class="story glass feature">
+          <div class="art photo" style={`--bg:url(${s.bg})`}>
+            {s.preview.map((p) => <img alt={p.alt} src={p.src} />)}
+          </div>
+          <div class="txt">
+            <span class="cat">{s.cat}</span>
+            <h3>{s.title}</h3>
+            <p>{s.teaser.replace(/[.\s]+$/, '')}…</p>
+            <div class="schips">{s.chips.map(([kind, label]) => <StoryChip kind={kind} label={label} />)}</div>
+            <a class="readmore" href={`/stories/${s.slug}/`}>Read the story →</a>
+          </div>
+        </article>
+      ))}
+    </div>
   </section>
 
   <section id="earn" class="band band-dark" aria-labelledby="earn-h">
@@ -848,11 +844,6 @@ section[id]{scroll-margin-top:96px}
 
 </main>
 
-<div class="sheet-bg" id="storyBg" hidden></div>
-<div class="sheet glass story-dlg" id="storyDlg" role="dialog" aria-modal="true" aria-labelledby="storyT" hidden>
-  <button class="close" type="button" id="storyX" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-  <div id="storyBody"></div>
-</div>
 <div class="sheet-bg" id="sheetBg" hidden></div>
 <div class="sheet glass" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT" hidden>
   <button class="close" type="button" id="sheetX" aria-label="Close"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
@@ -966,56 +957,6 @@ document.getElementById("chainTabs").addEventListener("keydown", e => { if (!["A
 renderChain("pro");
 
 
-/* stories */
-const STORIES = [
- { bg:"farm-guitar", faces:[44,45], names:["Palesa","Mercury"], roles:["Farming founder","Music producer"], col:"#F50A0A",
-   cat:"Founder → Music producer → Recruiter",
-   title:"Guitar lessons after a long day on the farm",
-   teaser:"Palesa runs a farm business by day. Mercury, a music producer, teaches her guitar every week, paid in time. Could your spare hour unlock the thing you keep putting off?",
-   about:["Runs a farming business and works long days to grow it.","A music producer who trades studio skills for time."],
-   reach:"Want to learn an instrument, or need a hand with a farm project? Message Palesa or Mercury in the Time Xchange app and see what you could exchange.",
-   chips:[["time","1h weekly lessons"],["plan","Gold: 1h a day for R300/month"],["save","R500 a lesson outside the app"]],
-   body:["Palesa founded a farming business and works long days to grow it. In the evenings she likes to unwind with music. She owns a guitar, but she had never learned to play.",
-         "With her money invested in the farm, she turned to Time Xchange. There she met Mercury, a music producer, who agreed to give her weekly guitar lessons in exchange for time.",
-         "Her schedule is tight, so Palesa subscribed to the Time Xchange Gold membership for R300 a month. It gives her a 1-hour time allowance every day, more than enough for weekly lessons that would cost about R500 each outside the app.",
-         "Mercury spent the time he earned with a recruitment specialist, who helped him land a side job that now funds his music production.",
-         "Your skills and spare hours are the currency. Whether you want to learn something new or grow what you already do, the first step is one message in the app."] },
- { bg:"laptop", faces:[47,48], names:["Vikie","Abimbola Ogundipe"], roles:["Founder","Web developer"], col:"#3498DB",
-   cat:"Founder → Web developer",
-   title:"From an idea to a funded prototype",
-   teaser:"Vikie had a website idea but no budget. Abimbola built a working prototype in exchange for time, and it helped her get the idea funded. Got an idea waiting?",
-   about:["Had a website idea and needed a developer she could trust.","A web developer who turns rough ideas into working prototypes."],
-   reach:"Have an idea but no budget yet? Message Abimbola or Vikie in the Time Xchange app and ask what a first booking could look like.",
-   chips:[["time","Prototype paid in time"],["gift","Gift: bottle of wine"],["cash","Then a paid contract"]],
-   body:["Vikie had a website idea she couldn’t stop thinking about. She searched for a web developer on Time Xchange, and Abimbola Ogundipe responded.",
-         "After just one meeting, Abimbola understood the concept and started building. Vikie kept her expectations low, since she had no budget for the idea yet.",
-         "Then, on a day she least expected it, Abimbola surprised her with a working prototype that brought her idea to life and helped her get it funded.",
-         "To say thank you, Vikie added a gift to the booking: a bottle of good wine to celebrate the funding.",
-         "Vikie kept Abimbola on the project with a paid contract, and together they’ve taken the website beyond her original vision.",
-         "Ideas often stall when money is the only way in. Time Xchange gives you another route: list what you’re good at, find the person who needs it, and start building with your hours."] },
-];const STORY_BG = {"farm-guitar": "/assets/img/stories/scene-farm-guitar.jpg", "laptop": "/assets/img/stories/scene-laptop.jpg"};
-const CUT = {"44": "assets/img/stories/real-palesa.webp", "45": "assets/img/stories/real-mercury.webp", "47": "assets/img/stories/real-victoria.webp", "48": "assets/img/stories/real-abimbola.webp"};
-/* article photos: a second picture where we have one, so the preview and the article differ */
-const BLOG = {"44": "assets/img/stories/real-palesa-2.webp", "45": "assets/img/stories/real-mercury-2.webp", "48": "assets/img/stories/real-abimbola-2.webp"};
-const blogFace = n => BLOG[n] || cutFace(n);
-const cutFace = n => CUT[n] || face(n);
-const chipIc = {gift:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>', time:clockSvg, plan:'<svg aria-hidden=\"true\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2 2 0 0 0 1.6 1.1l5.2.8a.5.5 0 0 1 .3.9l-3.7 3.6a2 2 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2 2 0 0 0-2 0l-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.1a2 2 0 0 0-.6-1.9L1.1 9.8a.5.5 0 0 1 .3-.9l5.2-.8a2 2 0 0 0 1.6-1.1z"/></svg>', save:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l8.59-8.59a1 1 0 0 0 0-1.41z"/><circle cx="7" cy="7" r="1.5"/></svg>', cash:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/></svg>'};
-const chipHTML = c => `<span class="schip ${c[0]}">${chipIc[c[0]]||""}${c[1]}</span>`;
-document.getElementById("storyGrid").innerHTML = STORIES.map((s,i) => `
-  <article class="story glass feature"><div class="art photo" style="--bg:url(${STORY_BG[s.bg]})">${s.example?`<span class="ill">Illustrative</span>`:""}${s.faces.slice(0,2).map((f,k)=>`<img alt="Photo of ${s.names[k]}" src="${cutFace(f)}">`).join("")}</div>
-  <div class="txt"><span class="cat">${s.cat}</span><h3>${s.title}</h3><p>${s.teaser.replace(/[.\s]+$/,"")}…</p><div class="schips">${s.chips.map(chipHTML).join("")}</div><button type="button" class="readmore" data-story="${i}">Read the story →</button></div></article>`).join("");
-const sdlg = document.getElementById("storyDlg"), sbg = document.getElementById("storyBg"); let sLast = null;
-const openStory = i => { const s = STORIES[i]; sLast = document.activeElement;
-  document.getElementById("storyBody").innerHTML = `<div class="eyebrow">${s.cat}</div><h3 id="storyT">${s.title}</h3>
-   <div class="sfigs">${s.faces.map((f,k)=>`<figure class="sfig"><img alt="Photo of ${s.names[k]}" src="${blogFace(f)}"><figcaption><b>${s.names[k]}</b>${s.roles[k]?`<span class="srole">${s.roles[k]}</span>`:""}${s.about[k]?`<span>${s.about[k]}</span>`:""}</figcaption></figure>`).join("")}</div>
-   <div class="sbody">${s.body.map(p=>`<p>${p}</p>`).join("")}</div><div class="sreach glass"><b>Want to reach out?</b><p>${s.reach}</p></div><div class="schips">${s.chips.map(chipHTML).join("")}</div>
-   <div class="cta"><a class="btn primary" href="https://apps.apple.com/za/app/time-x/id6748560628">Download the app</a><a class="btn" href="https://timexchange.co.za/app" data-sheet>Open Time Xchange</a></div>`;
-  sdlg.hidden = false; sbg.hidden = false; document.getElementById("storyX").focus(); };
-const closeStory = () => { sdlg.hidden = true; sbg.hidden = true; if (sLast) sLast.focus(); };
-document.getElementById("storyX").addEventListener("click", closeStory); sbg.addEventListener("click", closeStory);
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !sdlg.hidden) closeStory(); });
-document.getElementById("storyGrid").addEventListener("click", e => { const b = e.target.closest("[data-story]"); if (b) openStory(+b.dataset.story); });
-sdlg.addEventListener("click", e => { if (e.target.closest("[data-sheet]")) closeStory(); });
 
 /* headline rotation: slow blur between skills after "Trade time for" */
 /* "services" opens the list and comes back after every three skills */

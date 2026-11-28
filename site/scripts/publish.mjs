@@ -8,7 +8,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const dist = resolve(here, '..', 'dist');
 const root = resolve(here, '..', '..');
 
-for (const item of ['index.html', '_astro', 'assets', 'privacy', 'terms']) {
+for (const item of ['index.html', '_astro', 'assets', 'privacy', 'terms', 'stories']) {
   const from = resolve(dist, item);
   if (!existsSync(from)) throw new Error(`missing build output: dist/${item}`);
   rmSync(resolve(root, item), { recursive: true, force: true });
