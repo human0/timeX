@@ -697,7 +697,7 @@ section[id]{scroll-margin-top:96px}
 .hero h1{font-size:clamp(36px,5.4vw,78px)!important;letter-spacing:-.04em}
 @media (max-width:720px){ .hero h1{font-size:clamp(34px,10vw,52px)!important} }
 /* member stories */
-.stories{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.stories{grid-template-columns:repeat(3,minmax(0,1fr))}
 .story .art{height:220px}
 .story .art img{width:128px;height:128px}
 .story h3{font-size:22px!important}
@@ -708,8 +708,9 @@ section[id]{scroll-margin-top:96px}
 .readmore{align-self:flex-start;margin-top:auto;background:none;border:0;padding:0;font:600 14px var(--body);color:var(--ink);cursor:pointer}
 .readmore:hover{color:var(--saffron)}
 .snote{font-size:12px!important;margin-top:8px!important}
-@media (max-width:860px){ .stories{grid-template-columns:minmax(0,1fr)!important} }
-@media (max-width:1100px){ .stories{grid-template-columns:minmax(0,1fr)!important} }
+/* three across on wide screens; two on tablets; one on phones */
+@media (max-width:1100px){ .stories{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:720px){ .stories{grid-template-columns:minmax(0,1fr)} }
 /* story tags: outlined, ink colour, small */
 .schip,.schip.time,.schip.plan,.schip.cash,.schip.save{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink);font-size:11px!important;font-weight:500!important;padding:3px 9px!important;gap:4px!important}
 .schip svg{width:11px!important;height:11px!important}
