@@ -256,6 +256,74 @@ export const stories: Story[] = [
       { type: 'cta', text: 'Have an idea? Download Time Xchange and find the person who can start it with you.' },
     ],
   },
+  {
+    slug: 'kehinde-community-exchange',
+    cat: 'Researcher → Policy adviser',
+    title: 'Managing flourishing, not just suffering',
+    standfirst:
+      'Kehinde spent twelve years in the United Nations system working on climate risk and disaster management. Lockdown showed her who really keeps a community running, and why community exchange matters.',
+    teaser:
+      'Kehinde spent twelve years inside the UN system on climate risk and disaster management. Lockdown showed her who really keeps a community running, and why community exchange matters.',
+    bg: IMG + 'scene-geyser.jpg',
+    chips: [
+      ['time', 'An hour is an hour'],
+      ['plan', 'Care work made visible'],
+      ['save', 'Built on community ties'],
+    ],
+    reach:
+      'Have an idea about community exchange? Download Time Xchange and start the conversation.',
+    people: [
+      {
+        name: 'Kehinde',
+        role: 'PhD researcher and policy adviser',
+        about:
+          'Sixteen years of research and policy, twelve of them in the UN system in Bonn, focused on climate risk, adaptation, disaster management, sustainability and Indigenous knowledge.',
+        links: [
+          { label: 'Kehinde on LinkedIn', href: 'https://de.linkedin.com/in/kehinde-balogun-75b2ba14' },
+        ],
+      },
+    ],
+    preview: [{ src: IMG + 'real-kehinde.webp', alt: 'Photo of Kehinde' }],
+    hero: {
+      src: IMG + 'story-kehinde-hero.webp',
+      alt: 'Kehinde smiling in a striped top and pale jacket against a plain wall',
+      caption: 'Kehinde, PhD researcher and policy adviser.',
+    },
+    blocks: [
+      { type: 'h2', text: 'Sixteen years of climate and policy work' },
+      {
+        type: 'p',
+        text: 'For sixteen years Kehinde has worked on research and policy, mostly on climate risk, adaptation, disaster management and sustainability. Twelve of those years were inside the United Nations system in Bonn. She has written policy briefs, two of them for the G20, on how Indigenous knowledge can help move the world toward alternative economics.',
+      },
+      { type: 'h2', text: 'What lockdown made visible' },
+      {
+        type: 'p',
+        text: 'Then 2020 happened. Covid-19 brought everything to the surface at once: mental health, physical health, and the question of what really keeps society working. The jobs that were prized were not the ones holding things together. Hands-on work like garbage removal became critical to society functioning. When people were locked down, nature began to restore itself in many places.',
+      },
+      {
+        type: 'figure',
+        float: 'right',
+        src: IMG + 'story-kehinde-portrait.webp',
+        alt: 'Kehinde smiling in a green top and patterned scarf, in front of a tiled wall',
+        caption: 'Kehinde, PhD researcher and policy adviser.',
+      },
+      { type: 'h2', text: 'Managing flourishing, not just suffering' },
+      {
+        type: 'p',
+        text: 'It became clear that the Indigenous people were right. Much of the modern system had been focused on managing suffering, while Indigenous ways of living focus on managing flourishing. They start from relationships: between people, and between people and the land.',
+      },
+      { type: 'h2', text: 'Why community exchange matters' },
+      {
+        type: 'p',
+        text: 'When an hour of someone’s time is valued the same as anyone else’s, the care, skills and labour that hold a community together become visible. Time Xchange is a small, practical way to rebuild those bonds and to treat people as contributors, not only as consumers.',
+      },
+      {
+        type: 'p',
+        text: 'Kehinde’s doctoral research at the Universidade Católica Portuguesa looks at Indigenous connectedness and human flourishing. She also co-wrote an article with Himangana Gupta on reconnecting people and nature for wellbeing, published on Green Network Asia in November 2026.',
+      },
+      { type: 'cta', text: 'Community starts with an hour. Download Time Xchange and offer yours.' },
+    ],
+  },
 ];
 
 export const storyBySlug = (slug: string) => stories.find((s) => s.slug === slug);
