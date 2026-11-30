@@ -1,6 +1,6 @@
 // Member stories: one source for the homepage cards and the story pages.
-// Only facts already published on the site are used. No quotes have been invented:
-// add a `quote` to a story when a member has approved one.
+// Only facts that are published on the site, or on the member's own public pages, are used.
+// Add a `quote` to a story only after the member has approved the wording.
 
 export type ChipKind = 'time' | 'plan' | 'save' | 'cash' | 'gift';
 export type Chip = [ChipKind, string];
@@ -9,12 +9,13 @@ export type Block =
   | { type: 'h2'; text: string }
   | { type: 'p'; text: string }
   | { type: 'figure'; src: string; alt: string; caption: string; float: 'left' | 'right' }
-  | { type: 'aside'; title: string; items: Chip[] }
+  | { type: 'numbers'; title: string; intro: string; columns: [string, string]; rows: [string, string, string][]; note: string }
   | { type: 'cta'; text: string };
 
 export interface Person {
   name: string;
   role: string;
+  about: string;
   follow?: { label: string; href: string };
 }
 
@@ -24,13 +25,12 @@ export interface Story {
   title: string;
   standfirst: string;
   teaser: string;
-  bg: string;                 // card background scene, in /assets/img/stories/
-  chips: Chip[];
+  bg: string;                                // card background scene
+  chips: Chip[];                             // card labels only
   reach: string;
   people: Person[];
-  preview: { src: string; alt: string }[];   // card portraits (square crops)
+  preview: { src: string; alt: string }[];   // card portraits
   hero: { src: string; alt: string; caption: string };
-  quote?: { text: string; by: string };
   blocks: Block[];
 }
 
@@ -39,30 +39,33 @@ const IMG = '/assets/img/stories/';
 export const stories: Story[] = [
   {
     slug: 'palesa-and-mercury',
-    cat: 'Founder → Music producer → Recruiter',
-    title: 'She owned a guitar but never learned to play. Then she found Mercury.',
+    cat: 'Farming founder → Music producer',
+    title: 'She had always wanted to play. Now she plays every week.',
     standfirst:
-      'A farming founder with no spare money and a tight schedule, and a music producer happy to teach, met on Time Xchange and paid each other in time.',
+      'Palesa grows a farming business by day and makes room for music in the evenings. A guitar that sat unused became a weekly lesson, when she and music producer Mercury found a way to trade skills instead of cash.',
     teaser:
-      'Palesa runs a farm business by day. Mercury, a music producer, teaches her guitar every week, paid in time. Could your spare hour unlock the thing you keep putting off?',
+      'Palesa grows a farming business by day. Every week, music producer Mercury teaches her guitar, paid for in time. Could a skill you already have open a door?',
     bg: '/assets/img/stories/scene-farm-guitar.jpg',
     chips: [
-      ['time', '1h weekly lessons'],
+      ['time', 'Weekly lessons, paid in time'],
       ['plan', 'Gold: 1h a day for R300/month'],
-      ['save', 'R500 a lesson outside the app'],
+      ['save', 'About R1,700 saved a month'],
     ],
     reach:
-      'Want to learn an instrument, or need a hand with a farm project? Message Palesa or Mercury in the Time Xchange app and see what you could exchange.',
+      'Want to learn an instrument, or need a hand with a project? Message Palesa or Mercury in the Time Xchange app and talk about what you could trade.',
     people: [
       {
         name: 'Palesa',
         role: 'Farming founder',
-        follow: { label: 'Bread Africa, her farming business', href: 'https://www.breadafrica.co.za' },
+        about:
+          'Founder of Bread Africa, a farming business that works with indigenous crops such as amaranth, bambara groundnut and sorghum, offering research, market support and consulting.',
+        follow: { label: 'Visit Bread Africa', href: 'https://www.breadafrica.co.za' },
       },
       {
         name: 'Mercury',
         role: 'Music producer',
-        follow: { label: 'Instagram @spaceboymercury', href: 'https://www.instagram.com/spaceboymercury/' },
+        about: 'Music producer who shares his sound and updates on Instagram.',
+        follow: { label: 'Follow Mercury on Instagram', href: 'https://www.instagram.com/spaceboymercury/' },
       },
     ],
     preview: [
@@ -72,25 +75,25 @@ export const stories: Story[] = [
     hero: {
       src: IMG + 'story-palesa-hero.webp',
       alt: 'Palesa kneeling in a field of cabbages, smiling at the camera',
-      caption: 'Palesa on the farm she founded, where she works long days to grow it.',
+      caption: 'Palesa, farming founder, in the field.',
     },
     blocks: [
-      { type: 'h2', text: 'Long days, quiet evenings' },
+      { type: 'h2', text: 'Long days, and music in the evenings' },
       {
         type: 'p',
-        text: 'Palesa founded a farming business and works long days to grow it. In the evenings she unwinds with music. She owns a guitar, but she had never learned to play.',
+        text: 'Palesa founded a farming business and works long days to grow it. When the day winds down, she likes to slow things down with music. She owns a guitar, but for a long time she had never learned to play it.',
       },
       {
         type: 'figure',
         float: 'right',
         src: IMG + 'story-palesa-greenhouse.webp',
         alt: 'Palesa in a greenhouse, leaning in to smell a flowering plant',
-        caption: 'Palesa among the plants.',
+        caption: 'Palesa in the greenhouse.',
       },
-      { type: 'h2', text: 'When the money is already working elsewhere' },
+      { type: 'h2', text: 'A teacher who was happy to trade' },
       {
         type: 'p',
-        text: 'With her money invested in the farm, paying for lessons was hard to justify. She turned to Time Xchange, where she met Mercury, a music producer, who agreed to give her weekly guitar lessons in exchange for time.',
+        text: 'Her money was already working on the farm, so paid lessons felt out of reach. She joined Time Xchange and met Mercury, a music producer who agreed to teach her guitar every week, paid for in time instead of cash.',
       },
       {
         type: 'figure',
@@ -99,19 +102,26 @@ export const stories: Story[] = [
         alt: 'Mercury at a music production controller in a studio',
         caption: 'Mercury, music producer, at work in his studio.',
       },
-      { type: 'h2', text: 'How the exchange works' },
+      { type: 'h2', text: 'A plan that fits a full schedule' },
       {
         type: 'p',
-        text: 'Her schedule is tight, so Palesa took the Time Xchange Gold membership for R300 a month. It gives her a 1-hour time allowance every day, more than enough for weekly lessons that would cost about R500 each outside the app.',
+        text: 'Palesa’s days are full, so she chose the Time Xchange Gold membership at R300 a month. It gives her an hour of time every day, which covers her weekly lessons. Lessons that would cost about R500 each elsewhere are paid in time instead.',
       },
       {
-        type: 'aside',
-        title: 'The numbers',
-        items: [
-          ['time', '1h weekly lessons'],
-          ['plan', 'Gold: 1h a day for R300/month'],
-          ['save', 'R500 a lesson outside the app'],
+        type: 'numbers',
+        title: 'The numbers: weekly guitar lessons',
+        intro: 'What four one-hour lessons a month cost, with and without Time Xchange.',
+        columns: ['Without Time Xchange', 'With Time Xchange'],
+        rows: [
+          ['Cost of each lesson', 'About R500, paid in cash', 'Paid in time'],
+          ['Lessons each month (4 one-hour lessons)', 'About R2,000 in cash', 'R0 in cash for lessons'],
+          ['Membership', 'None', 'Gold: R300 a month'],
+          ['Total spent each month', 'About R2,000', 'R300'],
+          ['Saved each month', '—', 'About R1,700'],
+          ['Saved each year', '—', 'About R20,400'],
         ],
+        note:
+          'Estimate based on four one-hour lessons a month at about R500 each, and the Gold plan at R300 a month. Your costs will vary.',
       },
       {
         type: 'figure',
@@ -120,31 +130,31 @@ export const stories: Story[] = [
         alt: 'Palesa smiling, seated at a table in front of a plain wall',
         caption: 'Palesa, farming founder and guitar student.',
       },
-      { type: 'h2', text: 'What Mercury did with his time' },
+      { type: 'h2', text: 'What Mercury gained' },
       {
         type: 'p',
-        text: 'Mercury spent the time he earned with a recruitment specialist, who helped him land a side job that now funds his music production.',
+        text: 'Mercury spent the time he earned from teaching with a recruitment specialist, who helped him land a side job. That job now helps fund his music production, so the exchange grew beyond the lesson itself.',
       },
       {
         type: 'figure',
         float: 'right',
         src: IMG + 'story-mercury-studio.webp',
         alt: 'Mercury seated at a studio desk with a laptop and controller',
-        caption: 'Mercury, whose side job now funds his music production.',
+        caption: 'Mercury, whose side job now helps fund his music production.',
       },
       {
         type: 'p',
-        text: 'One person’s evening hour became another person’s side income. Your skills and spare hours are the currency: whether you want to learn something new or grow what you already do, the first step is one message in the app.',
+        text: 'This is what a healthy exchange looks like: two people with different skills, both better off, and both still close to their community. Your skills and spare hours can start something similar. The first step is one message in the app.',
       },
-      { type: 'cta', text: 'Start your own exchange. Download Time Xchange and list what you are good at.' },
+      { type: 'cta', text: 'Have a skill to share? Download Time Xchange and start your first exchange.' },
     ],
   },
   {
     slug: 'vikie-and-abimbola',
     cat: 'Founder → Web developer',
-    title: 'She had an idea and no budget. A developer built the prototype anyway.',
+    title: 'She had an idea and no budget. A developer helped her build it anyway.',
     standfirst:
-      'Vikie could not stop thinking about her website idea. Abimbola turned it into a working prototype in exchange for time, and it helped her get the idea funded.',
+      'Vikie had a website idea she could not let go of, but no budget for it yet. Abimbola stepped in, built a working prototype in exchange for time, and helped her get the idea funded.',
     teaser:
       'Vikie had a website idea but no budget. Abimbola built a working prototype in exchange for time, and it helped her get the idea funded. Got an idea waiting?',
     bg: '/assets/img/stories/scene-laptop.jpg',
@@ -156,11 +166,16 @@ export const stories: Story[] = [
     reach:
       'Have an idea but no budget yet? Message Abimbola or Vikie in the Time Xchange app and ask what a first booking could look like.',
     people: [
-      { name: 'Vikie', role: 'Founder' },
+      {
+        name: 'Vikie',
+        role: 'Founder',
+        about: 'Founder with a website idea she was ready to build.',
+      },
       {
         name: 'Abimbola Ogundipe',
         role: 'Web developer',
-        follow: { label: 'Abimbola on LinkedIn', href: 'https://www.linkedin.com/in/abimbola-ogundipe/' },
+        about: 'Web developer who turns rough ideas into working prototypes.',
+        follow: { label: 'Connect on LinkedIn', href: 'https://www.linkedin.com/in/abimbola-ogundipe/' },
       },
     ],
     preview: [
@@ -173,57 +188,62 @@ export const stories: Story[] = [
       caption: 'Abimbola Ogundipe, the web developer who built the first prototype.',
     },
     blocks: [
-      { type: 'h2', text: 'An idea she couldn’t shake' },
+      { type: 'h2', text: 'An idea she couldn’t let go of' },
       {
         type: 'p',
-        text: 'Vikie had a website idea she could not stop thinking about, but no budget for it yet. She searched for a web developer on Time Xchange, and Abimbola Ogundipe responded.',
+        text: 'Vikie kept coming back to a website idea, but she had no money set aside for it. She searched for a web developer on Time Xchange, and Abimbola Ogundipe replied.',
       },
       {
         type: 'figure',
         float: 'left',
         src: IMG + 'story-vikie-portrait.webp',
         alt: 'Vikie in a patterned head wrap and red-framed glasses',
-        caption: 'Vikie, founder with an idea and no budget yet.',
+        caption: 'Vikie, founder with an idea she was ready to build.',
       },
-      { type: 'h2', text: 'One meeting' },
+      { type: 'h2', text: 'One meeting, then a start' },
       {
         type: 'p',
-        text: 'After just one meeting, Abimbola understood the concept and started building. Vikie kept her expectations low, since there was no money behind the idea yet.',
+        text: 'After just one meeting, Abimbola understood what Vikie wanted and started building. Vikie kept her expectations modest, since the idea had no funding yet, and Abimbola worked with that in mind.',
       },
-      { type: 'h2', text: 'The surprise' },
+      { type: 'h2', text: 'A surprise that opened doors' },
       {
         type: 'p',
-        text: 'Then, on a day she least expected it, Abimbola showed her a working prototype that brought the idea to life and helped her get it funded.',
+        text: 'On a day she didn’t expect, Abimbola showed her a working prototype. It brought the idea to life and helped her get it funded.',
       },
       {
         type: 'figure',
         float: 'right',
         src: IMG + 'story-abimbola-portrait.webp',
         alt: 'Abimbola Ogundipe seated in a blue jacket, overlooking the water and city skyline',
-        caption: 'Abimbola, who turned a rough idea into a working prototype.',
+        caption: 'Abimbola Ogundipe, who turned a rough idea into a working prototype.',
       },
       { type: 'h2', text: 'Saying thank you' },
       {
         type: 'p',
-        text: 'To celebrate, Vikie added a gift to the booking: a bottle of good wine.',
+        text: 'To celebrate, Vikie added a small gift to the booking: a bottle of good wine.',
       },
       {
-        type: 'aside',
-        title: 'How it came together',
-        items: [
-          ['time', 'Prototype paid in time'],
-          ['gift', 'Gift: bottle of wine'],
-          ['cash', 'Then a paid contract'],
+        type: 'numbers',
+        title: 'The numbers: building the first version',
+        intro: 'How the start-up cost of the prototype compared, with and without Time Xchange.',
+        columns: ['Without Time Xchange', 'With Time Xchange'],
+        rows: [
+          ['Cash to build the prototype', 'Budget needed before any work starts', 'R0, paid in time'],
+          ['Funding for the idea', 'Hard to find without a working prototype', 'The prototype helped get it funded'],
+          ['Ongoing work', 'Not yet possible', 'Paid contract for the next stage'],
+          ['Thank-you gift', 'Optional', 'A bottle of wine'],
         ],
+        note:
+          'The amounts for this project are not published. The table shows how the exchange changed the cost of getting started.',
       },
-      { type: 'h2', text: 'Beyond the prototype' },
+      { type: 'h2', text: 'Growing it together' },
       {
         type: 'p',
-        text: 'Vikie kept Abimbola on the project with a paid contract, and together they have taken the website beyond her original vision.',
+        text: 'Vikie kept Abimbola on the project with a paid contract. Together they have taken the website beyond her original vision, and what began as a favour became a working relationship built on trust.',
       },
       {
         type: 'p',
-        text: 'Ideas often stall when money is the only way in. Time Xchange gives you another route: list what you are good at, find the person who needs it, and start building with your hours.',
+        text: 'Ideas often stall when money is the only way in. Time Xchange gives you another route: share what you are good at, find someone who needs it, and build something together, one hour at a time.',
       },
       { type: 'cta', text: 'Have an idea? Download Time Xchange and find the person who can start it with you.' },
     ],

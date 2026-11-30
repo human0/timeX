@@ -1,7 +1,6 @@
 ---
 // One page per member story, built from src/data/stories.ts.
 import StoryPage from '../../layouts/StoryPage.astro';
-import StoryChip from '../../components/StoryChip.astro';
 import { stories } from '../../data/stories';
 
 export function getStaticPaths() {
@@ -26,11 +25,18 @@ const readingMinutes = Math.max(2, Math.round(words / 220));
         <figcaption>{b.caption}</figcaption>
       </figure>
     );
-    if (b.type === 'aside') return (
-      <aside class="facts" aria-label={b.title}>
-        <h3>{b.title}</h3>
-        <ul>{b.items.map(([kind, label]) => <li><StoryChip kind={kind} label={label} /></li>)}</ul>
-      </aside>
+    if (b.type === 'numbers') return (
+      <section class="numbers" aria-labelledby={`n-${story.slug}-${b.title.length}`}>
+        <h3 id={`n-${story.slug}-${b.title.length}`}>{b.title}</h3>
+        <p class="nintro">{b.intro}</p>
+        <div class="ntable">
+          <table>
+            <thead><tr><th scope="col"><span class="sr">Item</span></th><th scope="col">{b.columns[0]}</th><th scope="col">{b.columns[1]}</th></tr></thead>
+            <tbody>{b.rows.map(([label, without, withTx]) => <tr><th scope="row">{label}</th><td>{without}</td><td>{withTx}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="nnote">{b.note}</p>
+      </section>
     );
     if (b.type === 'cta') return (
       <div class="cta-box">
