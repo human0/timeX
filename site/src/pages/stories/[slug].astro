@@ -1,0 +1,49 @@
+---
+// One page per member story, built from src/data/stories.ts.
+import StoryPage from '../../layouts/StoryPage.astro';
+import { stories } from '../../data/stories';
+
+export function getStaticPaths() {
+  return stories.map((story) => ({ params: { slug: story.slug }, props: { story } }));
+}
+
+const { story } = Astro.props;
+
+// Rough reading time: about 220 words a minute, counting every paragraph and the standfirst.
+const words = [story.standfirst, ...story.blocks.flatMap((b) => ('text' in b ? [b.text] : []))]
+  .join(' ')
+  .split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(2, Math.round(words / 220));
+---
+<StoryPage story={story} readingMinutes={readingMinutes}>
+  {story.blocks.map((b) => {
+    if (b.type === 'h2') return <h2>{b.text}</h2>;
+    if (b.type === 'p') return <p>{b.text}</p>;
+    if (b.type === 'figure') return (
+      <figure class={`fig ${b.float}`}>
+        <img src={b.src} alt={b.alt} loading="lazy" />
+        <figcaption>{b.caption}</figcaption>
+      </figure>
+    );
+    if (b.type === 'numbers') return (
+      <section class="numbers" aria-labelledby={`n-${story.slug}-${b.title.length}`}>
+        <h3 id={`n-${story.slug}-${b.title.length}`}>{b.title}</h3>
+        <p class="nintro">{b.intro}</p>
+        <div class="ntable">
+          <table>
+            <thead><tr><th scope="col"><span class="sr">Item</span></th><th scope="col">{b.columns[0]}</th><th scope="col">{b.columns[1]}</th></tr></thead>
+            <tbody>{b.rows.map(([label, without, withTx]) => <tr><th scope="row">{label}</th><td>{without}</td><td>{withTx}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="nnote">{b.note}</p>
+      </section>
+    );
+    if (b.type === 'cta') return (
+      <div class="cta-box">
+        <p>{b.text}</p>
+        <div class="row"><a class="btn primary" href="https://apps.apple.com/za/app/time-x/id6748560628">Download the app</a><a class="btn" href="/#how">How it works</a></div>
+      </div>
+    );
+    return null;
+  })}
+</StoryPage>
