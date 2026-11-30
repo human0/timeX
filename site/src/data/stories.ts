@@ -16,7 +16,7 @@ export interface Person {
   name: string;
   role: string;
   about: string;
-  follow?: { label: string; href: string };
+  links: { label: string; href: string }[];
 }
 
 export interface Story {
@@ -58,14 +58,21 @@ export const stories: Story[] = [
         name: 'Palesa',
         role: 'Farming founder',
         about:
-          'Founder of Bread Africa, a farming business that works with indigenous crops such as amaranth, bambara groundnut and sorghum, offering research, market support and consulting.',
-        follow: { label: 'Visit Bread Africa', href: 'https://www.breadafrica.co.za' },
+          'Her farming business, Bread Africa, works to make indigenous crops such as amaranth, bambara groundnut and sorghum commercially viable, with research, market development and technical support for farmers.',
+        links: [
+          { label: 'Visit Bread Africa', href: 'https://www.breadafrica.co.za/' },
+          { label: 'Bread Africa on Instagram', href: 'https://www.instagram.com/bread_africa' },
+        ],
       },
       {
         name: 'Mercury',
         role: 'Music producer',
-        about: 'Music producer who shares his sound and updates on Instagram.',
-        follow: { label: 'Follow Mercury on Instagram', href: 'https://www.instagram.com/spaceboymercury/' },
+        about:
+          'Music producer, known as Spaceboy Mercury. His release “Rehab” is available on Spotify, Apple Music and Audiomack.',
+        links: [
+          { label: 'Listen to “Rehab”', href: 'https://push.fm/fl/rehabep' },
+          { label: 'Follow on Instagram', href: 'https://www.instagram.com/spaceboymercury/' },
+        ],
       },
     ],
     preview: [
@@ -170,12 +177,13 @@ export const stories: Story[] = [
         name: 'Vikie',
         role: 'Founder',
         about: 'Founder with a website idea she was ready to build.',
+        links: [],
       },
       {
         name: 'Abimbola Ogundipe',
         role: 'Web developer',
         about: 'Web developer who turns rough ideas into working prototypes.',
-        follow: { label: 'Connect on LinkedIn', href: 'https://www.linkedin.com/in/abimbola-ogundipe/' },
+        links: [{ label: 'Connect on LinkedIn', href: 'https://www.linkedin.com/in/abimbola-ogundipe/' }],
       },
     ],
     preview: [
