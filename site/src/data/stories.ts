@@ -264,7 +264,7 @@ export const stories: Story[] = [
       'Kehinde spent twelve years in the United Nations system working on climate risk and disaster management. Lockdown showed her who really keeps a community running, and why community exchange matters.',
     teaser:
       'Kehinde spent twelve years inside the UN system on climate risk and disaster management. Lockdown showed her who really keeps a community running, and why community exchange matters.',
-    bg: IMG + 'scene-geyser.jpg',
+    bg: 'linear-gradient(135deg, #4C1D95 0%, #7C3AED 55%, #C084FC 100%)',
     chips: [
       ['time', 'An hour is an hour'],
       ['plan', 'Care work made visible'],

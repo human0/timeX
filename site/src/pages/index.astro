@@ -818,7 +818,7 @@ section[id]{scroll-margin-top:96px}
     <div class="stories" id="storyGrid">
       {stories.map((s) => (
         <article class="story glass feature">
-          <div class="art photo" style={`--bg:url(${s.bg})`}>
+          <div class="art photo" style={`--bg:${s.bg.startsWith('linear-gradient') ? s.bg : `url(${s.bg})`}`}>
             {s.preview.map((p) => <img alt={p.alt} src={p.src} />)}
           </div>
           <div class="txt">
