@@ -140,7 +140,7 @@ export const stories: Story[] = [
       { type: 'h2', text: 'What Mercury gained' },
       {
         type: 'p',
-        text: 'Mercury spent the time he earned from teaching with a recruitment specialist, who helped him land a side job. That job now helps fund his music production, so the exchange grew beyond the lesson itself.',
+        text: 'Mercury spent the time he earned from teaching with a recruitment specialist, who helped him land a side job. That job now helps fund his music production, so the task grew beyond the lesson itself.',
       },
       {
         type: 'figure',
@@ -151,9 +151,9 @@ export const stories: Story[] = [
       },
       {
         type: 'p',
-        text: 'This is what a healthy exchange looks like: two people with different skills, both better off, and both still close to their community. Your skills and spare hours can start something similar. The first step is one message in the app.',
+        text: 'This is what a healthy task looks like: two people with different skills, both better off, and both still close to their community. Your skills and spare hours can start something similar. The first step is one message in the app.',
       },
-      { type: 'cta', text: 'Have a skill to share? Download Time Xchange and start your first exchange.' },
+      { type: 'cta', text: 'Have a skill to share? Download Time Xchange and start your first task.' },
     ],
   },
   {
@@ -242,7 +242,7 @@ export const stories: Story[] = [
           ['Thank-you gift', 'Optional', 'A bottle of wine'],
         ],
         note:
-          'The amounts for this project are not published. The table shows how the exchange changed the cost of getting started.',
+          'The amounts for this project are not published. The table shows how the task changed the cost of getting started.',
       },
       { type: 'h2', text: 'Growing it together' },
       {
@@ -261,9 +261,9 @@ export const stories: Story[] = [
     cat: 'Researcher → Policy adviser',
     title: 'Managing flourishing, not just suffering',
     standfirst:
-      'Kehinde spent twelve years in the United Nations system working on climate risk and disaster management. Lockdown showed her who really keeps a community running, and why community exchange matters.',
+      'Kehinde spent twelve years in the United Nations system working on climate risk and disaster management. Lockdown showed her who really keeps a community running, and why community tasks matter.',
     teaser:
-      'Kehinde spent twelve years inside the UN system on climate risk and disaster management. Lockdown showed her who really keeps a community running, and why community exchange matters.',
+      'Kehinde spent twelve years inside the UN system on climate risk and disaster management. Lockdown showed her who really keeps a community running, and why community tasks matter.',
     bg: 'linear-gradient(135deg, #4C1D95 0%, #7C3AED 55%, #C084FC 100%)',
     chips: [
       ['time', 'An hour is an hour'],
@@ -271,7 +271,7 @@ export const stories: Story[] = [
       ['save', 'Built on community ties'],
     ],
     reach:
-      'Have an idea about community exchange? Download Time Xchange and start the conversation.',
+      'Have an idea about community tasks? Download Time Xchange and start the conversation.',
     people: [
       {
         name: 'Kehinde',
@@ -312,7 +312,7 @@ export const stories: Story[] = [
         type: 'p',
         text: 'It became clear that the Indigenous people were right. Much of the modern system had been focused on managing suffering, while Indigenous ways of living focus on managing flourishing. They start from relationships: between people, and between people and the land.',
       },
-      { type: 'h2', text: 'Why community exchange matters' },
+      { type: 'h2', text: 'Why community tasks matter' },
       {
         type: 'p',
         text: 'When an hour of someone’s time is valued the same as anyone else’s, the care, skills and labour that hold a community together become visible. Time Xchange is a small, practical way to rebuild those bonds and to treat people as contributors, not only as consumers.',
